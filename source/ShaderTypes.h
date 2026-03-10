@@ -3,9 +3,15 @@
 
 #include <string>
 #include <filesystem>
+#include <vector>
 
 constexpr char shaderModuleProjectName[] = "Shaders"; 
 constexpr char shaderSourceFolderName[] = "glsl"; 
+
+constexpr char vertShaderExtension[] = ".vs";
+constexpr char fragShaderExtension[] = ".fs";
+
+const std::vector<std::string> supportedShaderFileTypes = {vertShaderExtension, fragShaderExtension}; 
 
 struct ShaderProgramFilenameStrings
 {
