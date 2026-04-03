@@ -8,6 +8,7 @@ namespace gfx
 {
 
 const std::vector<std::string> supportedTextureFileTypes = {".png", ".jpg"}; 
+constexpr char defaultTexturesFolderName[] = "textures"; 
 
 constexpr GLenum INVALID_TEXTURE_FORMAT = 0;
 constexpr GLenum INVALID_TEXTURE_ID = 0;
