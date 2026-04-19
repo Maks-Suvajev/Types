@@ -28,6 +28,7 @@ struct Texture
     std::string name;
     GLuint textureID     = INVALID_TEXTURE_ID;
     GLenum textureFormat = INVALID_TEXTURE_FORMAT;
+    std::string shaderType;
     int width            = 0;
     int height           = 0;
     int nrChannels       = 0;

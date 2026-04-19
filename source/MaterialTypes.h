@@ -14,7 +14,7 @@ struct LightingTextures
 };
 
 // Component
-struct MaterialProperties
+struct Material
 {
     std::string name;
     GLuint shader; // Shader used for the material

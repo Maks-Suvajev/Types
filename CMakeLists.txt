@@ -8,5 +8,6 @@ target_link_libraries(TypeLib
 
 target_include_directories(TypeLib 
     INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/source
+    INTERFACE ${DEPS_INCLUDE_DIR}
 )
 
