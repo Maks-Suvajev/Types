@@ -13,9 +13,17 @@ constexpr char defaultTexturesFolderName[] = "textures";
 constexpr GLenum INVALID_TEXTURE_FORMAT = 0;
 constexpr GLenum INVALID_TEXTURE_ID = 0;
 
+//TODO: Extend this as necessary, all possible relevant types can be found in assimp library
+enum class TextureType
+{
+    Diffuse,
+    Specular
+};
+
+
 struct TextureConfig
 {
-    GLenum textureType = GL_TEXTURE_2D;
+    GLenum textureTarget = GL_TEXTURE_2D;
     GLenum wrapParam_S = GL_CLAMP_TO_EDGE;
     GLenum wrapParam_T = GL_CLAMP_TO_EDGE;
     GLenum minFilter   = GL_LINEAR;

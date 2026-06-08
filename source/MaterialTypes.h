@@ -7,6 +7,8 @@
 namespace gfx
 {
 
+constexpr float defaultShininess = 32.0f;
+
 struct LightingTextures
 {
     GLuint diffuse;

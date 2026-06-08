@@ -15,5 +15,12 @@ struct Transform
     glm::mat4 modelMatrix; 
 };
 
+// Transform convertToTransform(glm::mat4& modelMatrix)
+// {
+//     Transform newTransform = Transform{};
+
+//     return newTransform;
+// }
+
 }
 #endif
