@@ -17,6 +17,8 @@ namespace gfx
 const std::vector<std::string> supportedModelFileTypes = {".obj"}; 
 constexpr const char modelSourceFolderName[] = "models"; 
 
+constexpr const GLuint invalidHandler = 0; 
+
 struct Vertex {
     glm::vec3 Position;
     glm::vec3 Normal;
@@ -25,13 +27,12 @@ struct Vertex {
 
 struct GpuHandles
 {
-    GLuint   VAO;
-    GLuint   VBO;
-    GLuint   EBO;
-    std::size_t numIndices;
+    GLuint   VAO = invalidHandler;
+    GLuint   VBO = invalidHandler;
+    GLuint   EBO = invalidHandler;
+    std::size_t numIndices = 0;
 };
 
-//TODO::New structure is more in line with assimp, can continue assimp integration
 struct RenderAsset
 {
     GpuHandles  mesh;
@@ -41,7 +42,7 @@ struct RenderAsset
 // Recursive struct
 struct SceneNode
 {
-    glm::mat4   relativeTransform;
+    glm::mat4 transform;
     RenderAsset renderAssets;
     std::vector<SceneNode> children;
 };
@@ -56,19 +57,20 @@ struct SceneModel
 };
 
 // Hot loop component structs
-struct RenderNode
-{
-    GpuHandles  mesh;
-    glm::mat4   relativeTransform;
-};
+// TODO: Doesn't really work with hotloop architecture. Inherent pointer chasing ruined the render pipeline :/
+// struct RenderHierarchy
+// {
+//     Entity::Entity childEntity = Entity::NullEntity;
+//     Entity::Entity nextSibling = Entity::NullEntity;
+//     bool isDirty = false;
+// };
 
+// New render hierarchy candidate 
 struct RenderHierarchy
 {
-    Entity::Entity childEntity = Entity::NullEntity;
-    Entity::Entity nextSibling = Entity::NullEntity;
-    bool isDirty = false;
+    size_t parentIndex = 0;
+    bool hasParent = false;
 };
-
 
 
 }
